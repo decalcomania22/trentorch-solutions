@@ -53,4 +53,6 @@ def summarize_orders(orders: list) -> dict:
         elif m==val and top_sku and key and top_sku.casefold()>key.casefold():
             top_sku=key
         customers_by_sku[key].sort()
+    for name in customers_by_initial.values():
+        name.sort()
     return {"units_by_customer":units_by_customer,"units_by_sku":units_by_sku,"top_sku":top_sku,"customers_by_sku":customers_by_sku,"customers_by_initial":customers_by_initial}
