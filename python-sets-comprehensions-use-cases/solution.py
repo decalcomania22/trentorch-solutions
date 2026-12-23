@@ -102,10 +102,10 @@ def all_seen_before(values: list) -> bool:
     seen=set()
     unique=set()
     for x in values: 
-        if x in seen:
-            unique.add(x)
-        else:
+        if x in unique:
             seen.add(x)
+        else:
+            unique.add(x)
     return len(unique)==len(seen)
 
 
