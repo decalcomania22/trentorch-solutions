@@ -18,12 +18,12 @@ def did_mutate_in_place(lst: list, operation: Callable[..., Any]) -> bool:
     Return True if the id() is unchanged (mutated in place),
     False if it changed (a new list was created).
     """
-    before = id(lst)
-    result = operation(lst)
-    if result is not None:
-        lst = result
-    after = id(lst)
-    return before == after
+    h=id(lst)
+    res=operation(lst)
+    if res is not None:
+        lst=res
+    after=id(lst)
+    return h==after
 
 
 def are_same_object(a: list[int], b: list[int]) -> bool:
